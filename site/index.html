@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'">
+<title>Aftertone · A writing studio by Yehan Namarathna</title>
+<meta name="description" content="Explore how a message might sound. Compare everyday and professional drafts, inspect the writing cues and learn from your own labels, right in your browser.">
+<link rel="canonical" href="https://yehann-dev.github.io/aftertone/">
+<meta name="theme-color" content="#faf6f9"><link rel="icon" href="mark.svg">
+<meta property="og:title" content="Aftertone · What remains after the words">
+<meta property="og:type" content="website"><meta property="og:url" content="https://yehann-dev.github.io/aftertone/">
+<meta property="og:image" content="https://yehann-dev.github.io/aftertone/share.png">
+<meta property="og:description" content="Compare two ways of saying the same thing, then explore what changed.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Aftertone","applicationCategory":"EducationalApplication","url":"https://yehann-dev.github.io/aftertone/","operatingSystem":"Any modern browser","author":{"@type":"Person","name":"Yehan Namarathna"},"description":"A browser studio for comparing writing cues across everyday and professional messages."}</script>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="art.js"></script><script defer src="studio.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#studio"><img src="mark.svg" width="36" height="36" alt="">aftertone</a>
+<nav aria-label="Workspace"><a href="#studio">Studio</a><a href="#compare">Compare</a><a href="#voice">My voice</a></nav>
+<button id="method" class="subtle"><span class="info">i</span> How it works</button>
+</div></header>
+<main class="wrap">
+<noscript>Enable JavaScript to run the studio in your browser. No text is sent to a server.</noscript>
+<p id="error" role="alert" hidden>Something interrupted the studio. Save any drafts you need elsewhere before reloading.</p>
+<section id="studio">
+<div class="intro"><h1>How does this <em>sound?</em></h1>
+<button class="private" data-info="privacy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg> Stays in this tab</button></div>
+<div class="pair">
+<div class="card writer">
+<div class="row"><label for="draft">Your message</label><div class="switch" role="group" aria-label="Audience"><button data-mode="everyday" aria-pressed="true">Everyday</button><button data-mode="professional" aria-pressed="false">Professional</button></div></div>
+<textarea id="draft" maxlength="800" spellcheck="false" autocomplete="off" placeholder="Write something you might send…" aria-describedby="hint"></textarea>
+<div class="row meta"><span id="hint"></span><button class="subtle" id="clear">Clear</button></div>
+<div class="examples"><div class="eyebrow">Try an example</div><div id="examples"></div></div>
+</div>
+<div class="card visual">
+<canvas id="wave" aria-hidden="true"></canvas>
+<div class="row"><div class="eyebrow"><i></i> Possible reading</div><button id="pause" aria-label="Pause motion" title="Pause motion">Ⅱ</button></div>
+<div role="status" aria-live="polite"><h2 id="reading">Reading the cues…</h2><p id="note"></p></div>
+</div></div>
+<div class="row cuehead"><h2>What shaped it</h2><a class="action" href="#compare">Compare drafts <span>↗</span></a></div>
+<div id="cues"></div>
+<div class="card learn"><div><h2>What did you mean?</h2><p id="personal"></p></div><div id="labels"></div>
+<div class="row"><span id="saved" role="status">Only the cue counts and your label are kept in memory.</span><button class="primary" id="add" disabled>Save example</button></div>
+</div>
+</section>
+<section id="compare" hidden><div class="intro"><h1>Same idea, <em>different voice.</em></h1><button id="pairExample" class="outlined">Try another pair ↻</button></div>
+<p class="lead">Edit either side to compare its cues. The first draft follows your Studio message.</p>
+<div class="pair" id="drafts"></div>
+<div class="row cuehead"><h2>What changed</h2><a class="action" href="#studio">Back to Studio ↗</a></div>
+<div class="card chart"><div id="differences" role="status"></div><p>Each bar shows a relative writing cue on a fixed scale. Longer bars mean more of that cue, with a cap. They do not measure emotional intensity.</p></div>
+</section>
+<section id="voice" hidden><div class="intro"><h1>What sounds like <em>you?</em></h1><button class="outlined" id="forget">Clear my examples</button></div>
+<p class="lead">Label at least three different examples for one audience in Studio. Then try a new message and compare its style with your earlier choices.</p>
+<div class="pair" id="histories"></div>
+<div class="card learn"><h2>Inside the comparison</h2><p>Aftertone compares eight writing cues with your closest examples for the same audience. An unclear vote stays open. Different messages can share the same pattern.</p><p>Only patterns and intent labels stay in this tab. Refreshing clears them. Your drafts are never added automatically.</p><a class="action" href="#studio">Label a message ↗</a></div></section>
+</main>
+<footer class="wrap"><span>Aftertone　/　By <a href="https://github.com/YehanN-dev">Yehan Namarathna</a></span><div><button data-info="privacy">Privacy &amp; use</button><button data-info="research">Research</button><a href="https://github.com/YehanN-dev/aftertone">GitHub ↗</a></div></footer>
+<dialog aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close">×</button></div>
+<div id="methodText">
+<p>Write a message and choose its audience. Expand a cue to see why it may matter. Try changing a word or a full stop, then compare the two drafts.</p>
+<p>The animated ribbon responds to form, including capitalisation and punctuation. Its colour represents one possible reading. Select the motion control to pause it.</p>
+<p>English rules suggest a reading. The same words can mean something different to a friend or a colleague. Sarcasm, mixed languages, slang and context can fool the rules. They cannot tell you how anyone really feels.</p>
+<p>Choose what you meant and save an example to build a separate, temporary comparison. Switch audience without replacing your own writing. Use Compare for paired examples.</p>
+<button class="action" data-info="research">Read the research notes ↗</button>
+</div>
+<div id="researchText" hidden><p><a href="https://aclanthology.org/E17-2092/">Buechel &amp; Hahn, 2017</a> distinguish writer and reader perspectives. Aftertone separates a possible reading from your own intent.</p>
+<p><a href="https://aclanthology.org/D11-1052/">Brody &amp; Diakopoulos, 2011</a> studied stretched spellings in microblogs. Here, repeated letters are one observable cue.</p>
+<p><a href="https://aclanthology.org/2021.findings-emnlp.359/">The Topic Confusion Task</a> explores the difference between topic and style. Try changing the wording while keeping the idea the same.</p>
+<p>This is an experimental baseline. The rules and neighbour thresholds are design choices. No study has validated this app’s readings.</p></div>
+<div id="privacyText" hidden><p>The app processes your text in this tab. It uses no cookies, accounts, trackers, browser storage or external model services. GitHub Pages serves the static files and may log standard requests under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
+<p>Only numeric patterns, the chosen audience and intent are added to My voice. Clear your examples there or reload the page to reset the session. Your browser, extensions or keyboard may handle text independently.</p>
+<p>Use your own or fictional messages. Avoid sensitive information. This is a writing experiment. Never use it to judge another person or make decisions about them.</p></div>
+<div id="deleteText" hidden><p>Remove all saved patterns for both audiences? Your open drafts stay in the studio.</p><button class="primary" id="confirm">Clear all examples</button></div>
+</dialog>
+</body></html>
