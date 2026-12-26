@@ -2,6 +2,14 @@
 
 For each new project, record the owner, release revision, public URL, test evidence and recovery target. Mark each applicable item as passed, pending or blocked. Record why a control does not apply. Never put customer data or credentials in this file.
 
+## How I write the README
+
+* Start with the question that led me to build the project. Give the reader one concrete example to try.
+* Explain my approach in the first person. Name the constraints, the options I considered and why I chose the implementation. Credit collaborators and distinguish my work from theirs.
+* Pair each important decision with a link to the code, tests, measurement or research that supports it.
+* Report what actually ran, on which data or devices, and where the results may be misleading. Separate automated checks from real user evaluation.
+* Document privacy, accessibility, deployment, maintenance and recovery as they apply. Name unfinished checks honestly. Close with the next experiment and reproducible setup steps.
+
 ## Build and verify
 
 * [ ] Reproduce the build from a clean checkout. Pin dependencies and run a dependency audit. Check tracked files for secrets and unexpected assets. Revoke and rotate exposed keys immediately.

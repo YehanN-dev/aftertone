@@ -8,6 +8,30 @@ What changes when I take a message I would send to a friend and write it for a c
 
 Aftertone is a small writing experiment by [Yehan Namarathna](https://github.com/YehanN-dev). I wanted to keep the personality in a message while making it easier to see how a reader might take it. The first example starts with someone remembering a coffee order.
 
+## My approach
+
+I started with two versions of the same thank you. In one, I might stretch a word and add an emoji. In the other, I might write a full sentence for a colleague. I wanted to see which parts of my voice changed when the audience changed.
+
+**I kept the situation constant.** Each example has an everyday and a professional version. Switch between them, then change just one detail. Try removing the extra letters in “orderrr” while keeping the exclamation mark.
+
+**I separated my intention from a possible reading.** A reader might hear excitement when I meant appreciation. The studio explains its suggestion and lets me supply my own label. I chose simple rules for the first version so I could inspect a mistake down to a phrase or punctuation mark.
+
+**I kept the experiment local.** Saving full messages would give me more material to analyse, but it would also create a collection of private writing. Instead, I compare eight numerical cues within a single audience. The comparison can stay undecided when examples disagree.
+
+## How I check a release
+
+| Question I ask | What I did for Aftertone | Evidence |
+| --- | --- | --- |
+| Could a small edit change the meaning? | I tested stretched words, negation, uncertainty, emoji and conflicting examples. | [Rule and regression tests](tests/engine.test.cjs) |
+| Could my professional examples affect a casual message? | I separated the two audiences and tested that one cannot vote in the other. | [Comparison logic](site/engine.js) |
+| What happens on a narrow screen or a slower connection? | I ran the main journeys at four widths from 320 to 1,400 pixels and introduced a request delay at 390 pixels. | [Browser checks](tests/smoke.cjs) |
+| Where does the text go? | I checked network requests and browser storage, and tested clearing saved examples. | [Privacy checks](tests/smoke.cjs) |
+| Can I catch a broken release? | I set an initial asset budget of 250 KB, checked metadata and added a dependency audit and a live page check to the release workflow. | [Release checks](tests/release.test.cjs) · [Workflow history](https://github.com/YehanN-dev/aftertone/actions) |
+
+The first local run passed 12 automated checks and the four browser layouts. The initial uncompressed assets were about 102 KB. These results describe the software. Measuring how often the readings match people’s intentions requires a separate study.
+
+**What I would test next.** I would start with unseen message pairs, collect writer and reader judgements separately and compare the results with a simple baseline. I would also check physical phones and screen readers and rehearse a rollback. Continuous production monitoring is still open.
+
 ## A minute in the studio
 
 1. Switch the coffee example between **Everyday** and **Professional**. Open a cue to see the exact word or punctuation behind it.
