@@ -2,6 +2,15 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {analyse,nearest}=require('../site/engine.js');
 const a=analyse;
+test('the README coffee edit changes only stretching and the resulting reading',()=>{
+  const original=a('You remembered my coffee orderrr! 🥹');
+  const edited=a('You remembered my coffee order! 🥹');
+  assert.equal(original.title,'Playful warmth');
+  assert.equal(edited.title,'Quiet warmth');
+  assert.equal(original.features[0],1);
+  assert.equal(edited.features[0],0);
+  assert.deepEqual(original.features.slice(1),edited.features.slice(1));
+});
 test('observable cues survive casual spelling',()=>{
   const x=a('Yessss,,, that was GREAT! 🥹');
   assert.deepEqual(x.features.slice(0,6),[1,1/3,0,.5,.5,1]);
